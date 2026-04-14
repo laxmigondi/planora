@@ -1,0 +1,361 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #081120, #0f172a, #172554);
+  color: white;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  z-index: 0;
+  opacity: 0.25;
+}
+
+.bg-glow-1 {
+  width: 220px;
+  height: 220px;
+  background: #38bdf8;
+  top: 60px;
+  left: -40px;
+}
+
+.bg-glow-2 {
+  width: 260px;
+  height: 260px;
+  background: #8b5cf6;
+  bottom: 60px;
+  right: -60px;
+}
+
+.navbar,
+.search-bar,
+.card,
+.error-text {
+  position: relative;
+  z-index: 1;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  padding: 18px 22px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+}
+
+.navbar h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+
+.tagline {
+  margin: 6px 0 0;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.theme-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.search-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.search-bar input {
+  flex: 1;
+  min-width: 220px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  backdrop-filter: blur(12px);
+}
+
+.search-bar input::placeholder {
+  color: #cbd5e1;
+}
+
+.search-bar button {
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(56, 189, 248, 0.22);
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 22px;
+  border-radius: 20px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.weather-card {
+  padding-bottom: 26px;
+}
+
+.weather-info {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+}
+
+.weather-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.weather-main h3 {
+  margin: 0 0 10px;
+  font-size: 1.6rem;
+}
+
+.temp {
+  font-size: 3rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.condition {
+  margin-top: 8px;
+  color: #cbd5e1;
+  font-size: 1.05rem;
+}
+
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.detail-box {
+  background: rgba(15, 23, 42, 0.55);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.detail-box span {
+  display: block;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.detail-box strong {
+  font-size: 1.1rem;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.forecast-item {
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.forecast-item h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.forecast-item p {
+  margin: 6px 0;
+}
+
+.map-placeholder {
+  margin-top: 16px;
+  min-height: 220px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.7), rgba(30, 41, 59, 0.7));
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  text-align: center;
+}
+
+.map-placeholder p {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.map-placeholder span {
+  color: #38bdf8;
+  font-weight: bold;
+}
+
+.map-wrapper {
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.advice-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.advice-item {
+  background: rgba(15, 23, 42, 0.58);
+  border-left: 4px solid #38bdf8;
+  padding: 14px 16px;
+  border-radius: 12px;
+}
+
+.recent-searches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.recent-btn {
+  background: rgba(15, 23, 42, 0.7);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.error-text {
+  color: #fca5a5;
+  margin-bottom: 16px;
+  font-weight: bold;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .weather-info {
+    grid-template-columns: 1fr;
+  }
+
+  .weather-details {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+.weather-icon {
+  width: 90px;
+  height: 90px;
+  margin-bottom: 10px;
+}
+
+.forecast-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 8px;
+  display: block;
+}
+
+.app.light {
+  color: #0f172a;
+}
+
+.app.light .navbar,
+.app.light .card {
+  background: rgba(255, 255, 255, 0.75);
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.app.light .tagline,
+.app.light .condition,
+.app.light .detail-box span,
+.app.light .search-bar input::placeholder {
+  color: #475569;
+}
+
+.app.light .search-bar input {
+  background: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.app.light .detail-box,
+.app.light .forecast-item,
+.app.light .advice-item,
+.app.light .recent-btn,
+.app.light .map-placeholder {
+  background: rgba(241, 245, 249, 0.95);
+  color: #0f172a;
+}
+
+.app.light .theme-btn {
+  background: rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+}
+
+.app.light .recent-btn {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.app.light .map-placeholder {
+  border: 1px dashed rgba(15, 23, 42, 0.15);
+}
+
+.app.light .error-text {
+  color: #dc2626;
+}
